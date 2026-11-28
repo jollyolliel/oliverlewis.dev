@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oliverlewis-dev",
+  "account_id": "a5bcb7022222027c366a3e19dbd3ea8a",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "oliverlewis.dev", "custom_domain": true },
+    { "pattern": "www.oliverlewis.dev", "custom_domain": true }
+  ]
+}

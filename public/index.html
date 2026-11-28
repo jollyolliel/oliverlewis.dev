@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oliver Lewis — under construction</title>
+  <meta name="description" content="The personal site of Oliver Lewis. Under construction.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚧</text></svg>">
+  <style>
+    :root {
+      --bg: #0e0e10;
+      --fg: #ededed;
+      --muted: #8a8a93;
+      --accent: #f5b83d;
+      --line: #26262b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #fafaf7; --fg: #141414; --muted: #6b6b72; --accent: #c4860a; --line: #e4e4de; }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(34rem, 100%); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font: 500 .75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .45rem .8rem;
+    }
+    .dot {
+      width: .5rem; height: .5rem; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: .3; } }
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      font-weight: 650;
+      margin: 1.5rem 0 1rem;
+    }
+    h1 span { color: var(--muted); font-weight: 400; }
+    p { color: var(--muted); max-width: 28rem; }
+    .bar {
+      margin-top: 2.5rem;
+      height: 2px;
+      background: var(--line);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar::after {
+      content: "";
+      display: block;
+      width: 35%;
+      height: 100%;
+      background: var(--accent);
+      animation: slide 2.4s cubic-bezier(.65,0,.35,1) infinite;
+    }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+    footer {
+      margin-top: 1rem;
+      font: .75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .bar::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag"><span class="dot" aria-hidden="true"></span>Under construction</span>
+    <h1>Oliver Lewis<span>.dev</span></h1>
+    <p>Something is being built here. Check back soon.</p>
+    <div class="bar" role="presentation"></div>
+    <footer>&copy; <span id="y">2026</span> Oliver Lewis</footer>
+  </main>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
