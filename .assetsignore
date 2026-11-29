@@ -1,0 +1,26 @@
+# Only the public site is uploaded. Everything is ignored by default and the site files are
+# added back below, so new tools, notes or config files stay private unless listed here.
+*
+!index.html
+!404.html
+!style.css
+!script.js
+!projects.js
+!robots.txt
+!sitemap.xml
+!llms.txt
+!site.webmanifest
+!favicon.svg
+!favicon.ico
+!apple-touch-icon.png
+!icon-192.png
+!icon-512.png
+!_headers
+# (folders are listed without a trailing slash: wrangler matches "assets", not "assets/")
+!assets
+!assets/**
+# ...but not the working images the site doesn't use
+assets/computer.png
+assets/icons.png
+assets/landscape.png
+assets/img/painted

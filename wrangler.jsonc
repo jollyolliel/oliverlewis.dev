@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "oliverlewis-dev",
+  "account_id": "a5bcb7022222027c366a3e19dbd3ea8a",
+  "compatibility_date": "2026-11-29",
+  // Static site only: no Worker script ("main"), so every request is served straight
+  // from Cloudflare's edge, free and unlimited. .assetsignore decides which files upload.
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "oliverlewis.dev", "custom_domain": true },
+    { "pattern": "www.oliverlewis.dev", "custom_domain": true }
+  ]
+}

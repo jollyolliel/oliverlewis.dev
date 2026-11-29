@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .impeccable/hook.cache.json
 .claude/settings.local.json
+node_modules/
+.wrangler/
+.dev.vars

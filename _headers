@@ -1,0 +1,23 @@
+# Response headers for the static site (read by Cloudflare, not served as a file).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Fonts and images rarely change: browsers keep them for a week, then check again.
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# style.css and script.js are loaded with ?v=N, bumped in index.html whenever they change,
+# so browsers can keep them for a year. (projects.js is left on the default because the
+# ?edit editor rewrites it without bumping the number.)
+/style.css
+  Cache-Control: public, max-age=31536000, immutable
+/script.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the preview URLs (*.workers.dev) out of search results; only oliverlewis.dev should rank.
+https://:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
