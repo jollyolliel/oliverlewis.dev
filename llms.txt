@@ -1,0 +1,15 @@
+# Oliver Lewis
+
+> Oliver Lewis is a high school student at ACS Athens (Athens, Greece) who loves building useful things: small tools, scripts, and a few platforms people actually want to use. He works mostly in Claude Code with AI agents, which is how one person can run a nonprofit learning platform alongside other projects.
+
+## Projects
+
+- [IntegratED](https://github.com/jollyolliel/IntegratED): a youth-to-youth learning platform where school volunteers and refugee learners bond and learn through social interaction. Oliver builds and runs everything behind it: hosting, updates, features and deployment (2025 to now). Built with Python, Flask (JX), Postgres (Neon), Cloud Run, PostHog, ElevenLabs and Gemini Agent Platform.
+- [agent-monitor](https://github.com/jollyolliel/agent-monitor): a pixel-art phone dashboard that shows what your Claude Code agents are doing, from one ~630 KB Rust binary. Built so he could focus on other things while agents work.
+- [Gorillas](https://github.com/jollyolliel/Gorillas): a Python and Pygame remake of the QBasic game Gorillas.bas.
+- Phone app: in the works.
+
+## Contact
+
+- Email: contact@oliverlewis.dev
+- GitHub: https://github.com/jollyolliel

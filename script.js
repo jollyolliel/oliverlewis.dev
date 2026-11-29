@@ -39,6 +39,8 @@
     nodes: ['oo..........', 'oo##........', '....#bb.....', '.....bb#....', '....#...##..', 'oo##......gg', 'oo..##..##gg', '....#.##....', '.....bb.....', '....#bb#....', 'oo##........', 'oo..........'],
     cloud: ['............', '....####....', '..##oooo#...', '.#oooooo##..', '.#ooooooooo#', '#oooooooooo#', '#oooooooooo#', '.##########.', '.....yy.....', '....yy......', '.....yy.....', '....yy......'],
     gcloud: ['............', '............', '....####....', '..##bwbb#...', '.#bbwwwb##..', '.#bbbwbbbbb#', '#bbbbwbbbbb#', '#bbbbwbbbbb#', '.##########.', '............', '............', '............'],
+    bulb: ['...######...', '..#yyyyyy#..', '.#yywyyyyy#.', '.#ywyyyyyy#.', '.#yyyyyyyy#.', '.#yyyyyyyy#.', '..#yyyyyy#..', '...#yyyy#...', '....####....', '....####....', '.....##.....', '............'],
+    chart: ['............', '.........oo.', '.........oo.', '......bb.oo.', '......bb.oo.', '...yy.bb.oo.', '...yy.bb.oo.', 'gg.yy.bb.oo.', 'gg.yy.bb.oo.', 'gg.yy.bb.oo.', '############', '............'],
     phone: ['..########..', '..#wwwwww#..', '..#wyy##w#..', '..#w##yyw#..', '..#wyy##w#..', '..#w##yyw#..', '..#wwwwww#..', '..#wwwwww#..', '..#wwwwww#..', '..#ww##ww#..', '..#wwwwww#..', '..########..'],
     arrowup: ['...w...', '..www..', '.w.w.w.', 'w..w..w', '...w...', '...w...', '...w...'],
     bolt: ['.......##...', '......##....', '.....##.....', '....##......', '...#######..', '......##....', '.....##.....', '....##......', '...##.......', '..##........', '............', '............'],
@@ -133,47 +135,12 @@
     badgeSpin.style.transform = `rotate(${(badgeA % 360).toFixed(2)}deg)`;
   }
 
-  /* ---------- hero name: split, fit to width, mouse stretch ---------- */
-  const heroName = $('#heroName');
-  const nameVis = $('.name-vis', heroName);
-  const letters = [];
-  {
-    const txt = nameVis.textContent.trim();
-    nameVis.textContent = '';
-    [...txt].forEach((c, i) => {
-      const ch = document.createElement('span'); ch.className = 'ch' + (c === ' ' ? ' space' : '');
-      const ci = document.createElement('span'); ci.className = 'ci'; ci.style.setProperty('--i', i);
-      const cs = document.createElement('span'); cs.className = 'cs'; cs.textContent = c === ' ' ? ' ' : c;
-      ci.append(cs); ch.append(ci); nameVis.append(ch);
-      if (c !== ' ') letters.push({ el: cs, cx: 0, s: 1 });
-    });
-  }
-  const fitName = () => {
-    heroName.style.fontSize = '100px';
-    const avail = heroName.clientWidth;
-    const w = nameVis.getBoundingClientRect().width;
-    if (w > 0) heroName.style.fontSize = (100 * avail / w * 0.995) + 'px';
-    const base = heroName.getBoundingClientRect().left;
-    letters.forEach(l => { const r = l.el.getBoundingClientRect(); l.cx = r.left - base + r.width / 2; });
-  };
-  fitName();
-  document.fonts && document.fonts.ready.then(fitName);
-
+  /* ---------- hero: the name is a pixel canvas (PixType, mode 'intro'); this moves the rest ---------- */
   function heroTick(sy) {
-    // mouse: letters near the cursor stretch upward
-    const r = heroName.getBoundingClientRect();
-    const near = mouse.in && fine ? clamp(1 - Math.abs(mouse.y - (r.top + r.height / 2)) / (vh * 0.55)) : 0;
-    const sigma = vw * 0.07;
-    letters.forEach(l => {
-      const dx = mouse.x - (r.left + l.cx);
-      const target = 1 + 0.32 * near * Math.exp(-(dx * dx) / (2 * sigma * sigma));
-      l.s = lerp(l.s, target, 0.12);
-      l.el.style.transform = `scaleY(${l.s.toFixed(4)})`;
-    });
     // scroll: bottom block drifts, cards float off at different depths
     if (sy < vh * 1.2) {
       heroBottom.style.transform = `translate3d(0, ${(sy * 0.28).toFixed(1)}px, 0)`;
-      heroMid.style.transform = `translate(-50%, calc(-50% + ${(sy * 0.15).toFixed(1)}px))`;
+      heroMid.style.transform = `translate3d(0, ${(sy * 0.15).toFixed(1)}px, 0)`;
       const mx = (mouse.x / vw - 0.5), my = (mouse.y / vh - 0.5);
       cards.forEach(c => {
         c.x = lerp(c.x, mx * 40 * c.d, 0.06);
@@ -323,12 +290,14 @@
   let loopT;
   addEventListener('resize', () => { clearTimeout(loopT); loopT = setTimeout(fitLoops, 150); });
 
-  /* ---------- pixel type canvases (WORK pops in, STAY CURIOUS assembles) ---------- */
+  /* ---------- pixel type canvases (hero name drops in on load, WORK pops in, LET'S BUILD assembles) ---------- */
+  let introAt = null; // set when the preloader finishes; the hero name builds itself from then on
   class PixType {
     constructor(c) {
       this.c = c; this.ctx = c.getContext('2d');
       this.lines = c.dataset.text.split('|');
       this.font = c.dataset.font; this.weight = c.dataset.weight || '400';
+      this.track = +c.dataset.track || 0; // letter spacing in em, so neighbouring letters don't merge into one block
       this.mode = c.dataset.mode; this.colsBase = +c.dataset.cols || 100;
       this.cells = []; this.visible = false; this.p = reduce ? 1 : 0;
       new IntersectionObserver(en => { this.visible = en[0].isIntersecting; }, { rootMargin: '100px' }).observe(c);
@@ -338,12 +307,12 @@
       const cols = innerWidth < 640 ? Math.round(this.colsBase * 0.6) : this.colsBase;
       const S = 6, off = document.createElement('canvas'), o = off.getContext('2d');
       const fontStr = size => `${this.weight} ${size}px "${this.font}"`;
-      o.font = fontStr(100);
+      o.font = fontStr(100); o.letterSpacing = (100 * this.track) + 'px';
       const maxW = Math.max(...this.lines.map(l => o.measureText(l).width));
       const fs = 100 * (cols * S) / maxW;
       const lineH = fs * (this.mode === 'pop' ? 0.82 : 0.84);
       off.width = cols * S; off.height = Math.ceil(lineH * this.lines.length);
-      o.font = fontStr(fs); o.fillStyle = '#000'; o.textBaseline = 'middle'; o.textAlign = 'center';
+      o.font = fontStr(fs); o.letterSpacing = (fs * this.track) + 'px'; o.fillStyle = '#000'; o.textBaseline = 'middle'; o.textAlign = 'center';
       this.lines.forEach((l, i) => o.fillText(l, off.width / 2, lineH * (i + 0.5) + fs * 0.04));
       const data = o.getImageData(0, 0, off.width, off.height).data;
       const rows = Math.ceil(off.height / S);
@@ -362,6 +331,8 @@
       // trim empty rows top/bottom
       const minY = Math.min(...this.cells.map(c => c.ty)), maxY = Math.max(...this.cells.map(c => c.ty));
       this.cells.forEach(c => { c.ty -= minY; });
+      // intro: blocks land in a wave from left to right, with a little jitter
+      if (this.mode === 'intro') this.cells.forEach(c => { c.d = c.tx / w * 0.7 + Math.random() * 0.45; });
       const h = maxY - minY + cell;
       // bleed: extra canvas above and below (cancelled by negative margins in style.css) so blocks
       // pushed by the mouse aren't clipped, while the layout spacing stays exactly the same
@@ -385,7 +356,8 @@
     tick() {
       if (!this.visible || !this.cells.length) return;
       const r = this.c.getBoundingClientRect(), B = this.B; // B = bleed above the text
-      if (!reduce) this.p = this.mode === 'pop'
+      if (this.mode === 'intro') this.p = reduce ? 9 : introAt === null ? -1 : (performance.now() - introAt) / 1000;
+      else if (!reduce) this.p = this.mode === 'pop'
         ? clamp((vh - r.top - B) / (vh * 0.75))
         : clamp((vh - r.top - B) / (vh * 0.8));
       const ctx = this.ctx, cell = this.cell, size = cell * 0.86, p = this.p;
@@ -394,7 +366,11 @@
       ctx.clearRect(0, -B, this.w, this.h + B + this.Bb);
       for (const c of this.cells) {
         let x = c.tx, y = c.ty, s = size, a = 1;
-        if (this.mode === 'pop') {
+        if (this.mode === 'intro') {
+          const k = ease(clamp((p - c.d) / 0.35));
+          if (k <= 0) continue;
+          s = size * k; y -= (1 - k) * cell * 3;
+        } else if (this.mode === 'pop') {
           const k = ease(clamp((p * 1.3 - c.d * 0.9) / 0.3));
           if (k <= 0) continue;
           s = size * k;
@@ -623,7 +599,7 @@
     sheetBody.innerHTML = [
       `<header><p class="eyebrow"><span>(${p.kind})</span> ${p.year}</p><h2 class="sh-title" id="sheetTitle">${p.title}</h2><p class="sh-lede">${p.lede}</p><div class="sh-actions">${links}</div></header>`,
       `<div class="sh-gallery">${gallery}</div>`,
-      `<div class="sh-grid"><dl class="sh-meta">${meta}</dl><ul class="sh-points">${p.points.map(t => `<li>${t}</li>`).join('')}</ul></div>`,
+      `<div class="sh-grid"><dl class="sh-meta">${meta}</dl><div class="sh-text">${p.points.length ? `<p>${p.points.join(' ')}</p>` : ''}</div></div>`,
     ].join('');
     [...sheetBody.children].forEach((el, k) => el.style.setProperty('--s', k));
     fitSheetTitle();
@@ -745,45 +721,117 @@
     });
   }
 
-  /* ---------- AI section: a pretend agent board that ticks along ---------- */
-  const boardEl = $('#board'), boardList = $('#boardList'), boardSum = $('#boardSum');
+  /* ---------- AI section: a pretend agent board, in the style of agent-monitor ----------
+     Same font, colours and card states as the real dashboard. One card changes at a time: its body
+     cross-fades, and the cards slide into place (FLIP) when the order changes (agents that need you come first). */
+  const boardEl = $('#board'), boardList = $('#boardList'), boardSum = $('#boardSum'), boardClock = $('#boardClock');
+  const bpix = rows => {
+    let r = '';
+    rows.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') r += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`; }));
+    return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">${r}</svg>`;
+  };
+  const BIC = {
+    permission: bpix(['##', '##', '##', '##', '##', '..', '##']),
+    question: bpix(['.####.', '##..##', '....##', '..###.', '..##..', '......', '..##..']),
+    done: bpix(['......#', '.....##', '#...##.', '##.##..', '.###...', '..#....']),
+  };
+  $('.bt-logo', boardEl).innerHTML = bpix(['....#....', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '....#....']);
+  const DOTS = '<span class="am-dots"><i></i><i></i><i></i></span>';
   const AGENTS = [
-    { name: 'api', goals: 5, steps: [['working', 'Editing routes.py', 2], ['working', 'Running the test suite', 3], ['needs', 'Wants to run: pytest -x', 3], ['working', 'Fixing a failing test', 4], ['done', 'Finished in 4:12', 5]] },
-    { name: 'site', goals: 4, steps: [['question', 'Card grid: 2 or 3 columns?', 1], ['working', 'Writing work.css', 2], ['working', 'Checking it on mobile', 3], ['needs', 'Wants to run: wrangler deploy', 3], ['done', 'Live in 2:47', 4]] },
-    { name: 'docs', goals: 3, steps: [['working', 'Reading the codebase', 0], ['working', 'Rewriting README.md', 1], ['working', 'Adding screenshots', 2], ['done', 'Finished in 1:58', 3], ['done', 'Finished in 1:58', 3]] },
+    { name: 'Streaks', t: 754, run: [
+      { s: 'working', g: 2, n: 5, goal: 'Add streaks to the learn page', doing: 'Editing routes/learn.py' },
+      { s: 'working', g: 3, n: 5, goal: 'Write the tests', doing: 'Running pytest' },
+      { s: 'permission', cmd: 'gcloud run deploy integrated' },
+      { s: 'working', g: 5, n: 5, goal: 'Check the new revision', doing: 'Opening the preview' },
+      { s: 'done' },
+    ] },
+    { name: 'Cards', t: 6, run: [
+      { s: 'question', h: 'Project sheets', q: 'Numbered points, or one paragraph?', opts: ['Paragraph', 'Points'] },
+      { s: 'working', g: 1, n: 4, goal: 'Rewrite the project sheets', doing: 'Editing projects.js' },
+      { s: 'working', g: 3, n: 4, goal: 'Check it on a phone', doing: 'Resizing to 375px' },
+      { s: 'done' },
+    ] },
+    { name: 'Monitor', t: 8, run: [
+      { s: 'permission', cmd: 'cargo build --release' },
+      { s: 'working', g: 2, n: 3, goal: 'Shrink the binary', doing: 'Reading Cargo.toml' },
+      { s: 'working', g: 3, n: 3, goal: 'Test the tray icon', doing: 'Restarting the app' },
+      { s: 'done' },
+    ] },
+    { name: 'PDFs', t: 36, run: [
+      { s: 'done' },
+      { s: 'working', g: 1, n: 3, goal: 'Make printable PDFs', doing: 'Writing pdf.py' },
+      { s: 'question', h: 'Layout', q: 'One worksheet per page, or two?', opts: ['One', 'Two'] },
+      { s: 'working', g: 3, n: 3, goal: 'Right-to-left languages', doing: 'Testing Arabic' },
+    ] },
   ];
-  const ST_LABEL = { working: 'working', needs: 'needs OK', question: 'question', done: 'done' };
-  boardList.innerHTML = AGENTS.map((a, i) => `<div class="agent" data-i="${i}"><div class="ag-head"><b>${a.name}</b><span class="ag-st"></span><time class="ag-time">0:00</time></div><p class="ag-now"></p><div class="ag-goals">${'<i></i>'.repeat(a.goals)}<span></span></div></div>`).join('');
-  const agentEls = $$('.agent', boardList);
-  let boardStep = 0, boardSecs = [14, 31, 6], boardVisible = false;
-  function renderBoard() {
-    let need = 0, work = 0, done = 0;
+  const ST = { working: 'Working', permission: 'Needs OK', question: 'Question', done: 'Done' };
+  const rank = s => (s === 'permission' || s === 'question' ? 0 : s === 'working' ? 1 : 2);
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  function agentBody(a, st) {
+    if (st.s === 'permission') return `<p class="ag-h">Wants to run</p><div class="ag-cmd">$ ${st.cmd}</div>`;
+    if (st.s === 'question') return `<p class="ag-h">${st.h}</p><p class="ag-q">${st.q}</p><div class="ag-opts">${st.opts.map(o => `<span>${o}</span>`).join('')}</div>`;
+    if (st.s === 'done') return `<div class="ag-fin"><span class="fin-ic">${BIC.done}</span><span><b>All done</b><small>Finished in ${mmss(a.fin)}</small></span></div>`;
+    const pips = Array.from({ length: st.n }, (_, k) => `<i${k < st.g - 1 ? ' class="c"' : k === st.g - 1 ? ' class="p"' : ''}></i>`).join('');
+    return `<div class="ag-pips">${pips}<b>${st.g - 1}/${st.n}</b></div><div class="ag-goal"><span class="g-ic"><i></i></span><span class="g-t">${st.goal}</span></div><div class="ag-doing"><span>${st.doing}</span>${DOTS}</div>`;
+  }
+  boardList.innerHTML = AGENTS.map(a => `<div class="agent"><div class="ag-head"><b class="ag-name">${a.name}</b><span class="ag-pill"><span class="ag-ic"></span><span class="ag-lab"></span></span><time class="ag-time"></time></div><div class="ag-stage"></div></div>`).join('');
+  $$('.agent', boardList).forEach((el, i) => { AGENTS[i].el = el; AGENTS[i].k = 0; });
+  function applyAgent(a, animate) {
+    const st = a.run[a.k], prev = a.st;
+    if (st.s === 'done' && prev !== 'done') a.fin = a.t;      // the clock stops when it finishes
+    if (prev === 'done' && st.s !== 'done') a.t = 0;          // and starts again with the next task
+    a.st = st.s;
+    a.el.className = 'agent s-' + st.s;
+    $('.ag-ic', a.el).innerHTML = st.s === 'working' ? DOTS : BIC[st.s];
+    $('.ag-lab', a.el).textContent = ST[st.s];
+    const stage = $('.ag-stage', a.el), old = stage.lastElementChild;
+    const nb = document.createElement('div'); nb.className = 'ag-body'; nb.innerHTML = agentBody(a, st);
+    if (old && animate) { // cross-fade: the old body lifts away as the new one rises in
+      const ez = 'cubic-bezier(.2, .8, .2, 1)';
+      [...stage.children].slice(0, -1).forEach(el => el.remove()); // anything still fading from last time
+      old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 300, easing: ez, fill: 'forwards' }).onfinish = () => old.remove();
+      stage.append(nb);
+      nb.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 120, easing: ez, fill: 'backwards' });
+    } else stage.replaceChildren(nb);
+    $('.ag-time', a.el).textContent = mmss(a.t);
+  }
+  function sortBoard(animate) { // FLIP: note where each card is, reorder, then slide each one from its old spot
+    const first = AGENTS.map(a => a.el.getBoundingClientRect());
+    AGENTS.map((a, i) => ({ a, i })).sort((x, y) => rank(x.a.st) - rank(y.a.st) || x.i - y.i).forEach(({ a }, k) => { a.el.style.order = k; });
+    if (!animate) return;
     AGENTS.forEach((a, i) => {
-      const [st, now, g] = a.steps[(boardStep + i) % a.steps.length];
-      const el = agentEls[i];
-      el.dataset.st = st;
-      $('.ag-st', el).textContent = ST_LABEL[st];
-      $('.ag-now', el).textContent = now;
-      $$('.ag-goals i', el).forEach((dot, k) => dot.classList.toggle('on', k < g));
-      $('.ag-goals span', el).textContent = `${g}/${a.goals}`;
-      el.style.order = st === 'needs' || st === 'question' ? 0 : st === 'working' ? 1 : 2; // agents that need you come first
-      if (st === 'needs' || st === 'question') need++; else if (st === 'done') done++; else work++;
+      if (a.slide) a.slide.cancel(); // first[] was measured mid-slide, so the new slide starts where the card is now
+      const last = a.el.getBoundingClientRect(), dx = first[i].left - last.left, dy = first[i].top - last.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      a.el.style.zIndex = rank(a.st) === 0 ? 2 : 1; // the card that needs you slides over the others
+      a.slide = a.el.animate([{ transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      a.slide.onfinish = () => { a.el.style.zIndex = ''; a.slide = null; };
     });
-    boardSum.textContent = `${need} need you · ${work} working · ${done} done`;
+  }
+  function boardSummary() {
+    let need = 0, work = 0, done = 0;
+    AGENTS.forEach(a => { if (rank(a.st) === 0) need++; else if (a.st === 'working') work++; else done++; });
+    boardSum.innerHTML = `<span class="bc${need ? ' hot' : ''}" style="--c:var(--am-amber)"><i></i>${need} need you</span><span class="bc" style="--c:var(--am-orange)"><i></i>${work} working</span><span class="bc" style="--c:var(--am-green)"><i></i>${done} done</span>`;
     boardEl.classList.toggle('needs', need > 0);
   }
-  function tickBoardTimers() {
-    agentEls.forEach((el, i) => {
-      if (el.dataset.st !== 'done') boardSecs[i]++;
-      const s = boardSecs[i];
-      $('.ag-time', el).textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    });
-  }
-  renderBoard(); tickBoardTimers();
+  const fmt12 = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/Athens' });
+  const boardTime = () => { boardClock.textContent = fmt12.format(new Date()).replace(/\s/g, '').toLowerCase(); };
+  AGENTS.forEach(a => applyAgent(a, false));
+  sortBoard(false); boardSummary(); boardTime();
+  let boardVisible = false, boardTurn = 0;
   new IntersectionObserver(en => { boardVisible = en[0].isIntersecting; }).observe(boardEl);
   if (!reduce) {
-    setInterval(() => { if (boardVisible) tickBoardTimers(); }, 1000);
-    setInterval(() => { if (boardVisible) { boardStep++; renderBoard(); } }, 2600);
+    setInterval(() => {
+      if (!boardVisible) return;
+      AGENTS.forEach(a => { if (a.st !== 'done') { a.t++; $('.ag-time', a.el).textContent = mmss(a.t); } });
+      boardTime();
+    }, 1000);
+    setInterval(() => { // one agent moves on at a time, so the board changes calmly
+      if (!boardVisible) return;
+      const a = AGENTS[boardTurn++ % AGENTS.length];
+      a.k = (a.k + 1) % a.run.length;
+      applyAgent(a, true); sortBoard(true); boardSummary();
+    }, 2200);
   }
 
   /* ---------- footer: big wordmark fitted to the width, rises into view ---------- */
@@ -830,7 +878,7 @@
     rT = setTimeout(() => {
       const wChanged = innerWidth !== vw;
       vw = innerWidth; vh = innerHeight;
-      fitName(); measurePills(); sizeFloor();
+      measurePills(); sizeFloor();
       if (wChanged) { scatter(); asmWords.forEach(w => { w.last = -1; }); buildPix(); }
     }, 150);
   });
@@ -840,7 +888,7 @@
     body.classList.add('ready');
     const hl = $('.hero-lede'); stagger(hl);
     setTimeout(() => hl.classList.add('in'), 450);
-    setTimeout(() => heroName.classList.add('entered'), 2000);
+    setTimeout(() => { introAt = performance.now(); }, 350);
   }
   (function loader() {
     const el = $('#loader');

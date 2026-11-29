@@ -4,22 +4,23 @@ window.PROJECTS = {
   "integrated": {
     "title": "IntegratED",
     "kind": "Platform",
-    "year": "Ongoing",
-    "lede": "A youth-to-youth learning platform where school students tutor young refugees, and nobody has to be able to read to take part.",
-    "role": "I build it and run everything behind it: hosting, domains, email and keeping it up.",
+    "year": "2025–Ongoing",
+    "lede": "A youth-to-youth learning platform where school volunteers and refugee learners bond and learn through social interaction.",
+    "role": "I build and run everything behind it: hosting, updates, features and deployment.",
     "stack": [
       "Python",
-      "Flask",
-      "Postgres",
-      "Tailwind",
-      "Cloud Run"
+      "Flask (JX)",
+      "Postgres (Neon)",
+      "Cloud Run",
+      "PostHog",
+      "ElevenLabs",
+      "Gemini Agent Platform"
     ],
     "points": [
-      "Run from ACS Athens: student volunteers tutor young refugees from The Home Project, and the platform is the shared space around each pair.",
-      "Designed for learners who can’t read yet. Meaning comes from icons, pictures, colour and speech, in 13 languages including right-to-left.",
-      "An adaptive placement test, a learning path, five calm minigames, and XP that unlocks avatar items.",
-      "Teacher tools for matching, attendance and printable worksheets, plus an AI assistant that proposes changes but never acts on its own.",
-      "Built for scale-to-zero on Cloud Run: the app and its database sleep when nobody is using them."
+      "It runs from ACS Athens: student volunteers are paired with young refugee learners from The Home Project, and the platform is the shared space around each pair.",
+      "It’s designed for learners who can’t read yet, so meaning comes from icons, pictures, colour and speech, in 13 languages including right-to-left ones.",
+      "There’s an adaptive placement test, a learning path, calm minigames, and XP that unlocks avatar items.",
+      "Teachers get tools for matching, attendance and printable worksheets, plus an AI assistant that proposes changes but never acts on its own."
     ],
     "links": [
       {
@@ -46,15 +47,16 @@ window.PROJECTS = {
     "title": "Gorillas",
     "kind": "Game",
     "year": "2024",
-    "lede": "My Python remake of the old QBasic game Gorillas.bas. Two gorillas, a city skyline, and a lot of bananas.",
+    "lede": "My Python remake of the old QBasic game Gorillas.bas. Two gorillas, a city skyline, and precision. 99% human made.",
     "role": "Solo project: game logic, physics and packaging.",
     "stack": [
-      "Python"
+      "Python",
+      "Pygame"
     ],
     "points": [
       "Two gorillas stand on rooftops and take turns throwing bananas at each other.",
-      "You set the angle and velocity with the keyboard, then let go. First to hit the other gorilla wins, and equal scores end in a tie.",
-      "Packaged as a Mac app and a Windows .exe, with a version you can play in the browser on Replit."
+      "You set the angle and velocity with the keyboard, then let go: first to hit the other gorilla wins.",
+      "It’s packaged as a Mac app and a Windows .exe, with a version you can play in the browser on Replit."
     ],
     "links": [
       {
@@ -82,7 +84,7 @@ window.PROJECTS = {
     "title": "agent-monitor",
     "kind": "Tool",
     "year": "2026",
-    "lede": "A pixel-art dashboard for your phone that shows what your Claude Code agents are doing. Prop it next to your keyboard and see who’s working, who’s done and who needs you.",
+    "lede": "A pixel-art dashboard for your phone that shows what your Claude Code agents are doing. I built it because I wanted to focus on other things while Claude Code was working, without missing the moment an agent needed me.",
     "role": "Solo project: Rust server, tray app, hooks and the pixel-art web dashboard.",
     "stack": [
       "Rust",
@@ -91,8 +93,8 @@ window.PROJECTS = {
       "JavaScript"
     ],
     "points": [
-      "One ~630 KB Rust binary that sits in the Windows tray and uses about 2 MB of RAM.",
-      "Claude Code hooks post every event to it, and the phone dashboard checks in once a second.",
+      "Prop your phone next to the keyboard and you can see who’s working, who’s done and who needs you, without switching windows.",
+      "It’s one ~630 KB Rust binary that sits in the Windows tray and uses about 2 MB of RAM. Claude Code hooks post every event to it, and the phone checks in once a second.",
       "Agents that need you come first and the edge of the screen glows. Finished cards turn green, then tidy themselves away.",
       "The pixel sky follows the clock: dots by day, an aurora around sunrise and sunset, stars at night."
     ],
@@ -145,16 +147,9 @@ window.PROJECTS = {
     "status": "In progress",
     "stack": [],
     "points": [
-      "The details are under wraps for now.",
-      "Want to hear about it when it’s ready? Say hi and I’ll let you know."
+      "The details are under wraps for now."
     ],
-    "links": [
-      {
-        "label": "Ask me about it",
-        "href": "#contact",
-        "cls": "sh-btn--main"
-      }
-    ],
+    "links": [],
     "gallery": [
       {
         "mock": "phone",

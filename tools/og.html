@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Source for assets/og.png, the 1200x630 link-preview image. Regenerate (PowerShell, in the site folder):
+     & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot="$PWD\assets\og.png" "file:///$PWD/tools/og.html" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; }
+  @font-face { font-family: "Silkscreen"; src: url("../assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; padding: 64px 72px; color: #131312; font-family: "Archivo", sans-serif;
+    background: radial-gradient(rgba(19, 19, 18, .09) 1.2px, transparent 1.5px) 0 0 / 22px 22px, #f2efe7;
+  }
+  .eyebrow { font-family: "Silkscreen", monospace; font-size: 22px; letter-spacing: .06em; text-transform: uppercase; }
+  .eyebrow span { color: #b23a0a; margin-right: 10px; }
+  h1 { margin-top: 26px; font-size: 156px; line-height: .86; font-weight: 900; letter-spacing: -.055em; }
+  .lede { margin-top: 30px; font-size: 46px; font-weight: 600; letter-spacing: -.03em; }
+  .lede em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 1.12em; color: #df4a10; letter-spacing: -.01em; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 52px; display: flex; justify-content: space-between; padding-top: 20px; border-top: 3px solid #131312; font-family: "Silkscreen", monospace; font-size: 22px; text-transform: uppercase; }
+  .foot b { font-weight: 400; color: #b23a0a; }
+  .code {
+    position: absolute; right: 78px; top: 70px; transform: rotate(4deg);
+    padding: 22px 28px; background: #131312; color: #d9d5ca; box-shadow: 9px 9px 0 #ff5a1f;
+    font-family: "JetBrains Mono", monospace; font-size: 21px; line-height: 1.65; white-space: pre;
+  }
+  .k { color: #ff5a1f; } .f { color: #9fc0ff; }
+  .bolt { position: absolute; right: 120px; top: 300px; width: 92px; height: 92px; transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+  <p class="eyebrow"><span>(00)</span> Hello, I'm</p>
+  <h1>Oliver<br>Lewis</h1>
+  <p class="lede">Student, builder, <em>problem solver.</em></p>
+  <div class="code"><span class="k">while</span> curious:
+    problem = <span class="f">find</span>()
+    fix = <span class="f">build</span>(problem)
+    <span class="f">ship</span>(fix)</div>
+  <svg class="bolt" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" rx="3" fill="#131312"/><g fill="#ff5a1f"><rect x="9" y="3" width="2" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/><rect x="6" y="6" width="2" height="1"/><rect x="5" y="7" width="7" height="1"/><rect x="8" y="8" width="2" height="1"/><rect x="7" y="9" width="2" height="1"/><rect x="6" y="10" width="2" height="1"/><rect x="5" y="11" width="2" height="1"/><rect x="4" y="12" width="2" height="1"/></g></svg>
+  <div class="foot"><span>ACS Athens &middot; High School</span><span>Athens, Greece</span><b>oliverlewis.dev</b></div>
+</body>
+</html>

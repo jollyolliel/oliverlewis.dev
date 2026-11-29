@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+# working files, not pages
+Disallow: /editor/
+Disallow: /tools/
+Disallow: /comments.json
+Disallow: /README.txt
+
+Sitemap: https://oliverlewis.dev/sitemap.xml

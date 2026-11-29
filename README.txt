@@ -58,3 +58,14 @@ Notes
     - Badge, doodles and pixel icons are original SVGs drawn for this site.
       Streamline packs you liked are premium; if you buy a licence, export SVGs
       into assets/icons/ and swap them in.
+
+SEO and link previews
+    index.html <head>  title, description, canonical (https://oliverlewis.dev/), Open Graph + Twitter
+                       tags, and JSON-LD (Person, ProfilePage, and the three projects).
+                       If the domain ever changes, update it there and in robots.txt, sitemap.xml.
+    robots.txt         lets everything be crawled except editor/, tools/, comments.json, README.txt
+    sitemap.xml        the one page + its images. Bump <lastmod> when the content changes.
+    llms.txt           a plain-text summary for AI search tools
+    favicon.svg/.ico, apple-touch-icon.png, icon-192/512.png, site.webmanifest   pixel bolt icons
+    assets/og.png      1200x630 preview image shown when the link is shared. Source: tools/og.html
+                       (the command to regenerate it is at the top of that file).
