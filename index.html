@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver Lewis: student, builder, problem solver</title>
+<meta name="description" content="Oliver Lewis is a student in Athens who builds web platforms, tools and games with Python, Flask, Cloudflare and Google Cloud.">
+<meta name="theme-color" content="#f2efe7">
+<script>document.documentElement.classList.add(/[?&]edit\b/.test(location.search) ? 'editing' : 'js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="preload" href="assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="projects.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- PRELOADER: pixel counter 000 -> 100, then the panel wipes up -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top"><span>Oliver Lewis</span><span>Loading&hellip;</span></div>
+  <div class="loader-count"><span id="loaderNum">000</span><small>%</small></div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+
+<!-- Custom cursor (fine pointers only) -->
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor-dot"><span id="cursorLabel"></span></div></div>
+
+<header class="topbar">
+  <div class="tb-item"><span>Based in</span><span class="mute">Athens, Greece</span></div>
+  <div class="tb-item"><span>Studying at</span><span class="mute">ACS Athens &middot; IB</span></div>
+  <div class="tb-item"><span>Local time</span><span class="mute"><span data-clock>--:--</span> in Athens</span></div>
+  <a class="hi-btn" href="#contact" data-magnetic><span class="hi-face" aria-hidden="true">:)</span><span class="hi-label">Say hi</span></a>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-cards" aria-hidden="true">
+      <div class="fcard fc-a" data-depth="1.1"><div class="fc-bob" style="--bd:-1s"><div class="fc-in fc-q" style="--r:-9deg;--i:0">
+        <div class="fc-q-pix" data-pix="cloud"></div>
+        <span>deployed</span>
+      </div></div></div>
+      <div class="fcard fc-b" data-depth="0.7"><div class="fc-bob" style="--bd:-3s"><div class="fc-in fc-agents" style="--r:7deg;--i:1">
+        <small>agents</small>
+        <p><i class="st st--work"></i><b>api</b><span>Editing main.rs</span></p>
+        <p><i class="st st--ok"></i><b>site</b><span>needs OK</span></p>
+        <p><i class="st st--done"></i><b>docs</b><span>done &middot; 4/4</span></p>
+      </div></div></div>
+      <div class="fcard fc-c" data-depth="0.5"><div class="fc-bob" style="--bd:-2s"><div class="fc-in fc-code" style="--r:5deg;--i:2">
+<pre><span class="k">@app</span>.route(<span class="s">"/learn"</span>)
+<span class="k">def</span> <span class="f">learn</span>():
+    path = next_lesson(user)
+    <span class="k">return</span> render(path)</pre>
+      </div></div></div>
+      <div class="fcard fc-d" data-depth="0.9"><div class="fc-bob" style="--bd:-4s"><div class="fc-in fc-shot" style="--r:-6deg;--i:3">
+        <img src="assets/img/shots/gorillas.png" alt="" width="180" height="120">
+        <span>gorillas.py</span>
+      </div></div></div>
+    </div>
+
+    <div class="hero-mid">
+      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Currently: <span class="rotator" data-rotator>building a phone app</span></p>
+      <p class="hero-lede" data-split="hero">I take things apart to see how they work, <em>then build them better.</em></p>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-row hero-row--top"><span>A</span><span>seriously</span><span>curious</span></div>
+      <h1 class="hero-name" id="heroName"><span class="sr-only">Oliver Lewis</span><span class="name-vis" aria-hidden="true">OLIVER LEWIS</span></h1>
+      <div class="hero-row"><span>&darr; Scroll to poke around</span><span>Student &middot; builder &middot; problem solver</span></div>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT: words fly in from the sides and assemble as you scroll -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <p class="eyebrow"><span>(01)</span> Myself</p>
+      <div class="about-grid">
+        <p class="assemble" id="assemble">I'm Oliver <span class="chip chip--q" data-pix="question" data-color="#ff5a1f"></span> a student in Athens <span class="chip chip--sun" data-pix="sun" data-color="#ff5a1f"></span> who <mark>can't leave a question alone.</mark> When something is slow, confusing or still done by hand, I want to know <em class="squig-wrap">why,<svg class="doodle doodle-squig" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 14 4, 22 4, 30 12 S 46 20, 56 12 S 72 4, 82 12 S 98 20, 116 8"/></svg></em> and then I <mark>want to fix it.</mark> Mostly that means building for the web: small tools, scripts, and a few platforms <span class="chip chip--code">&lt;/&gt;</span> people actually use.</p>
+
+        <figure class="term" data-reveal>
+          <div class="term-bar"><span class="term-dots"><i></i><i></i><i></i></span><span>~/projects</span></div>
+          <pre class="term-body" id="term" aria-label="A few terminal sessions from my projects: deploying IntegratED, building agent-monitor, playing Gorillas, fixing a slow page."></pre>
+          <figcaption>From my terminal, more or less</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 PROCESS: sticky panel, steps light up as you scroll, pixel icon redraws -->
+  <section class="think" id="think">
+    <div class="think-sticky">
+      <div class="think-card">
+        <div class="wrap think-grid">
+          <div class="think-left">
+            <p class="eyebrow"><span>(02)</span> How I solve things</p>
+            <h2 class="h2" data-split>Notice it. Understand it. <em>Then fix it.</em></h2>
+            <div class="think-icon" aria-hidden="true">
+              <div class="pixgrid" id="pixIcon"></div>
+              <span class="think-num" id="thinkNum">01 / 04</span>
+            </div>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="step on"><span class="step-n">01</span><div><h3>Notice</h3><p>Something is slow, clunky, or done by hand ten times a week. I notice, and it bugs me until I do something about it.</p></div></li>
+            <li class="step"><span class="step-n">02</span><div><h3>Find the real problem</h3><p>Dig until I reach the actual cause, not just the symptom. The first answer is rarely the right one.</p></div></li>
+            <li class="step"><span class="step-n">03</span><div><h3>Take it apart</h3><p>Read the docs, open devtools, break it on purpose. Understanding how it works beats guessing every time.</p></div></li>
+            <li class="step"><span class="step-n">04</span><div><h3>Build the smallest fix</h3><p>Ship the simplest thing that works, see if it helps, then make it good.</p></div></li>
+          </ol>
+        </div>
+        <div class="think-progress" aria-hidden="true"><i id="thinkBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 AI AGENTS: how I work with them, plus a live (simulated) agent board -->
+  <section class="ai" id="ai">
+    <div class="wrap">
+      <p class="eyebrow"><span>(03)</span> Working with AI agents</p>
+      <div class="ai-grid">
+        <div class="ai-copy">
+          <h2 class="h2" data-split>I run a small team of <em>AI agents.</em></h2>
+          <p class="ai-lede" data-reveal>Most days a few Claude Code agents are working in parallel, each on its own task. I plan the work and set the rules, they do the legwork, and nothing ships until I've reviewed it.</p>
+          <p class="ai-note" data-reveal style="--rd:.1s">It's how one student keeps a nonprofit platform, a client site and a handful of side projects moving at once.</p>
+        </div>
+        <figure class="board" id="board" data-reveal style="--rd:.1s" aria-label="Illustration of an agent board: three agents, their status and what they're doing">
+          <div class="board-top"><span><i class="board-dot"></i>agents</span><span id="boardSum">&nbsp;</span></div>
+          <div class="board-list" id="boardList"></div>
+          <figcaption>A pretend board, in the style of agent-monitor</figcaption>
+        </figure>
+      </div>
+      <ol class="ai-rules">
+        <li data-reveal><span class="ai-n">01</span><h3>Plan first</h3><p>Before an agent touches anything, I write down what &ldquo;done&rdquo; looks like. Clear tasks, small steps.</p></li>
+        <li data-reveal style="--rd:.08s"><span class="ai-n">02</span><h3>Work in parallel</h3><p>Separate tasks go to separate agents, so a bug fix and a new page happen at the same time. I built agent-monitor to see who needs me.</p></li>
+        <li data-reveal style="--rd:.16s"><span class="ai-n">03</span><h3>Give them good tools</h3><p>I write my own MCP servers and Cloudflare Workers, so agents can search my saved design references or store data for my Claude Code mods.</p></li>
+        <li data-reveal style="--rd:.24s"><span class="ai-n">04</span><h3>Keep a human in the loop</h3><p>Agents propose, I approve. I read the diff and run it before anything merges. It's the same rule I built into IntegratED's assistant.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 WORK: cards open a detail sheet (fallback: link to GitHub / site) -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <p class="eyebrow"><span>(04)</span> Things I've built</p>
+      <h2 class="sr-only">Work</h2>
+      <canvas class="pixtype" data-text="WORK" data-font="Silkscreen" data-weight="400" data-cols="104" data-mode="pop" aria-hidden="true"></canvas>
+
+      <div class="projects">
+        <article class="proj proj--wide" data-reveal="card">
+          <a class="proj-link" href="https://github.com/jollyolliel/IntegratED" data-project="integrated" data-cursor="Open">
+            <div class="proj-visual v-sky">
+              <div class="mock m-dash" data-mock="integrated">
+                <div class="md-side"><b></b><i></i><i></i><i></i><i></i></div>
+                <div class="md-main">
+                  <div class="md-top"><span>IntegratED</span><em>&#9679; all systems online</em></div>
+                  <div class="md-cards"><div><small>Learners</small><b></b></div><div><small>Volunteers</small><b></b></div><div><small>Sessions</small><b></b></div></div>
+                  <div class="md-chart"><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:36%"></i><i style="--h:70%"></i><i style="--h:64%"></i><i style="--h:82%"></i><i style="--h:76%"></i><i style="--h:94%"></i></div>
+                </div>
+              </div>
+              <div class="proj-strip" aria-hidden="true"><div>PYTHON &middot; FLASK &middot; POSTGRES &middot; CLOUD RUN &middot; 13 LANGUAGES &middot; PYTHON &middot; FLASK &middot; POSTGRES &middot; CLOUD RUN &middot; 13 LANGUAGES &middot;&nbsp;</div></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-head"><h3>IntegratED</h3><span class="proj-tags">Flask &middot; Python &middot; Cloud Run</span></div>
+              <p class="proj-a">A learning platform where school students tutor young refugees, built so nobody needs to read to take part.</p>
+              <span class="proj-more">Open project <i aria-hidden="true">+</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="proj proj--narrow" data-reveal="card" style="--rd:.12s">
+          <a class="proj-link" href="https://github.com/jollyolliel/Gorillas" data-project="gorillas" data-cursor="Open">
+            <div class="proj-visual v-sage">
+              <div class="mock m-shot">
+                <div class="ms-bar"><i></i><i></i><i></i><span>gorillas.py</span></div>
+                <img src="assets/img/shots/gorillas.png" alt="Gorillas: two gorillas on a city skyline, ready to throw bananas" loading="lazy">
+              </div>
+              <div class="proj-strip" aria-hidden="true"><div>PYTHON &middot; RETRO REMAKE &middot; MAC + WINDOWS &middot; PYTHON &middot; RETRO REMAKE &middot; MAC + WINDOWS &middot;&nbsp;</div></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-head"><h3>Gorillas</h3><span class="proj-tags">Python &middot; Game</span></div>
+              <p class="proj-a">My Python remake of the old QBasic game: two gorillas, a city skyline and a lot of bananas.</p>
+              <span class="proj-more">Open project <i aria-hidden="true">+</i></span>
+            </div>
+          </a>
+        </article>
+
+
+        <article class="proj proj--full" data-reveal="card">
+          <a class="proj-link" href="https://github.com/jollyolliel/agent-monitor" data-project="agent" data-cursor="Open">
+            <div class="proj-visual v-peach">
+              <div class="mock m-phone">
+                <img src="assets/img/shots/agent-four.png" alt="agent-monitor on a phone: four agents in a grid, one needs an OK, one has a question, one is working, one is done" loading="lazy">
+              </div>
+              <div class="proj-strip" aria-hidden="true"><div>RUST &middot; ~630 KB &middot; PIXEL ART &middot; CLAUDE CODE HOOKS &middot; RUST &middot; ~630 KB &middot; PIXEL ART &middot; CLAUDE CODE HOOKS &middot;&nbsp;</div></div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-head"><h3>agent-monitor</h3><span class="proj-tags">Rust &middot; Web &middot; Pixel art</span></div>
+              <p class="proj-a">A pixel-art dashboard for your phone that shows what your Claude Code agents are doing, from one tiny Rust binary.</p>
+              <span class="proj-more">Open project <i aria-hidden="true">+</i></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="proj proj--full" data-reveal="card">
+          <a class="proj-link" href="#contact" data-project="phone" data-cursor="Peek">
+            <div class="proj-visual v-butter">
+              <div class="mock m-wip" data-mock="phone">
+                <div class="wip-phone">
+                  <span class="wip-notch"></span>
+                  <span class="wip-ico" data-pix="phone"></span>
+                  <span class="wip-sk"></span><span class="wip-sk s2"></span><span class="wip-sk s3"></span>
+                  <span class="wip-bar"><i></i></span>
+                  <small>building&hellip;</small>
+                </div>
+              </div>
+              <div class="wip-tape" aria-hidden="true"><span>IN THE WORKS &middot; IN THE WORKS &middot; IN THE WORKS &middot; IN THE WORKS &middot; IN THE WORKS &middot; IN THE WORKS &middot;</span></div>
+            </div>
+            <div class="proj-body">
+              <span class="wip-tag">In the works</span>
+              <div class="proj-head"><h3>Phone app</h3><span class="proj-tags">Mobile &middot; 2026</span></div>
+              <p class="proj-a">Something I'm building right now. It's not ready to show yet, but it's on its way.</p>
+              <span class="proj-more">Take a peek <i aria-hidden="true">+</i></span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TOOLKIT: compact orbit, pixel icons, drag them around -->
+  <section class="kit" id="toolkit">
+    <div class="kit-center">
+      <p class="eyebrow"><span>(05)</span> Toolkit</p>
+      <h2 class="kit-title">Things I <em>reach for</em></h2>
+      <p class="kit-sub">What I build with day to day. <span class="kit-hint">(Go on, drag them.)</span></p>
+      <svg class="doodle doodle-arrow" data-draw viewBox="0 0 160 120" aria-hidden="true"><path pathLength="1" d="M8 14 C 52 6, 104 22, 118 58 C 126 80, 122 96, 112 108"/><path pathLength="1" class="d2" d="M94 92 C 102 100, 108 106, 112 110 C 118 100, 126 92, 136 86"/></svg>
+    </div>
+    <ul class="pills" id="pills">
+      <li class="pill t1" data-cursor="Drag"><span class="pill-ico" data-pix="python"></span><span class="pill-txt"><b>Python</b></span></li>
+      <li class="pill t3" data-cursor="Drag"><span class="pill-ico" data-pix="flask"></span><span class="pill-txt"><b>Flask</b></span></li>
+      <li class="pill t2" data-cursor="Drag"><span class="pill-ico" data-pix="braces"></span><span class="pill-txt"><b>JavaScript</b></span></li>
+      <li class="pill t4" data-cursor="Drag"><span class="pill-ico" data-pix="nodes"></span><span class="pill-txt"><b>Neural nets</b></span></li>
+      <li class="pill t2" data-cursor="Drag"><span class="pill-ico" data-pix="cloud"></span><span class="pill-txt"><b>Cloudflare</b><small>Workers &middot; DNS &middot; Edge</small></span></li>
+      <li class="pill t1" data-cursor="Drag"><span class="pill-ico" data-pix="gcloud"></span><span class="pill-txt"><b>Google Cloud</b><small>Run &middot; Auth</small></span></li>
+    </ul>
+  </section>
+
+  <!-- giant type assembles from scattered pixels -->
+  <section class="outro" aria-label="Let's build">
+    <canvas class="pixtype" data-text="LET’S|BUILD" data-font="Archivo" data-weight="900" data-cols="130" data-mode="assemble" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="contact" id="contact">
+    <canvas class="grid-floor" aria-hidden="true"></canvas>
+    <div class="wrap contact-inner">
+      <p class="eyebrow eyebrow--light"><span>(06)</span> Contact</p>
+      <div class="badge" id="badge" aria-hidden="true">
+        <svg class="badge-svg" viewBox="0 0 220 220">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f2efe7"/><rect width="2.2" height="6" fill="#131312"/></pattern>
+            <path id="badgeRing" d="M110,110 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/>
+          </defs>
+          <g class="badge-spin">
+            <polygon class="badge-shadow" data-star transform="translate(7 7)"/>
+            <polygon class="badge-star" data-star/>
+            <circle cx="110" cy="110" r="52" class="badge-inner"/>
+            <text class="badge-text"><textPath href="#badgeRing" textLength="436" lengthAdjust="spacing">OLIVER LEWIS * BUILDS THINGS * ATHENS, GREECE * </textPath></text>
+          </g>
+        </svg>
+        <span class="badge-core" data-pix="bolt"></span>
+      </div>
+      <h2 class="contact-title" data-split>Got something to build? <span class="underlined"><em>Let&rsquo;s talk.</em><svg class="doodle doodle-under" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16 C 60 6, 120 4, 180 9 S 270 18, 296 8"/></svg></span></h2>
+      <p class="contact-sub" data-reveal>A project, a bug, a slow page, something you keep doing by hand. Or just say hi.</p>
+      <div class="contact-actions" data-reveal style="--rd:.1s">
+        <button class="big-btn" type="button" data-copy="contact@oliverlewis.dev" data-cursor="Copy" aria-label="Copy email address contact@oliverlewis.dev">contact@oliverlewis.dev <span class="big-ic" aria-hidden="true"><svg class="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <a class="round-btn" href="https://github.com/jollyolliel" target="_blank" rel="noopener" data-cursor="GitHub" aria-label="GitHub profile"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER: its own block under the contact section -->
+<footer class="site-foot" id="siteFoot">
+  <div class="wrap sf-grid">
+    <div class="sf-intro">
+      <p class="sf-big">Thanks for scrolling this far.</p>
+      <a class="sf-top" href="#top" data-cursor="Top"><span data-pix="arrowup"></span>Back to top</a>
+    </div>
+    <nav class="sf-col" aria-label="Footer">
+      <h3>Site</h3>
+      <a href="#about">Myself</a>
+      <a href="#think">How I solve things</a>
+      <a href="#ai">AI agents</a>
+      <a href="#work">Work</a>
+      <a href="#toolkit">Toolkit</a>
+    </nav>
+    <div class="sf-col">
+      <h3>Projects</h3>
+      <a href="https://github.com/jollyolliel/IntegratED" data-project="integrated">IntegratED</a>
+      <a href="https://github.com/jollyolliel/Gorillas" data-project="gorillas">Gorillas</a>
+      <a href="https://github.com/jollyolliel/agent-monitor" data-project="agent">agent-monitor</a>
+      <a href="#contact" data-project="phone">Phone app <small>soon</small></a>
+    </div>
+    <div class="sf-col">
+      <h3>Elsewhere</h3>
+      <a href="https://github.com/jollyolliel" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <a href="mailto:contact@oliverlewis.dev">contact@oliverlewis.dev</a>
+    </div>
+  </div>
+  <div class="sf-word" aria-hidden="true"><span class="sf-word-in">oliverlewis.dev</span></div>
+  <div class="wrap sf-bottom">
+    <span>&copy; 2026 Oliver Lewis</span>
+    <span>Athens, Greece &middot; <span data-clock>--:--</span></span>
+    <span>Built by hand, with a little help from my agents</span>
+  </div>
+</footer>
+
+<!-- Project detail sheet (filled by script.js) -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+   <div class="sheet-scroll" id="sheetScroll" data-lenis-prevent>
+    <div class="sheet-top" id="sheetTop">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <span class="sheet-idx" id="sheetIdx">01 / 05</span>
+      <button class="sheet-close" type="button" data-close data-cursor="Close" aria-label="Close project"><span></span><span></span></button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+   </div>
+   <div class="sheet-rail" aria-hidden="true"><i class="sheet-thumb"></i></div>
+  </div>
+</div>
+
+<!-- Dock: the "?" (back to top) bottom-left, a "where you are" tag + menu bottom-right -->
+<nav class="dock" id="dock" aria-label="Main">
+  <a class="dock-av" href="#top" aria-label="Back to top"><span data-pix="question" data-color="#ff5a1f"></span></a>
+  <div class="dock-tag">
+  <div class="dock-menu" id="dockMenu">
+    <a href="#about" style="--i:0"><span>01</span>Myself</a>
+    <a href="#think" style="--i:1"><span>02</span>How I solve things</a>
+    <a href="#ai" style="--i:2"><span>03</span>AI agents</a>
+    <a href="#work" style="--i:3"><span>04</span>Work</a>
+    <a href="#toolkit" style="--i:4"><span>05</span>Toolkit</a>
+    <a href="#contact" style="--i:5"><span>06</span>Contact</a>
+  </div>
+    <span class="dock-where" aria-hidden="true"></span>
+    <button class="dock-btn" id="dockBtn" type="button" aria-expanded="false" aria-controls="dockMenu"><span></span><span></span><span class="sr-only">Menu</span></button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

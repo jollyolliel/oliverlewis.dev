@@ -1,0 +1,5 @@
+.edit-backups/
+__pycache__/
+*.pyc
+.impeccable/hook.cache.json
+.claude/settings.local.json

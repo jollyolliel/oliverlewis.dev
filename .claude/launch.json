@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5517"], "port": 5517, "autoPort": false },
+    { "name": "portfolio-edit", "runtimeExecutable": "python", "runtimeArgs": ["tools/edit_server.py", "5518"], "port": 5518, "autoPort": false }
+  ]
+}

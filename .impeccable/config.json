@@ -1,0 +1,152 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:48.200Z",
+        "reason": "Claude: italic serif is an accent phrase inside roman grotesk headings, from the Artemis reference the user asked to draw from"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:48.509Z",
+        "reason": "Claude: 'A seriously curious' row adapts the itsjay hero the user asked to draw from"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:48.819Z",
+        "reason": "Claude: off-white carried over from the user's existing site and the Artemis reference"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:49.134Z",
+        "reason": "Claude: Instrument Serif was already self-hosted in the user's assets"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-11-28T19:52:49.445Z",
+        "reason": "Claude: Instrument Serif was already self-hosted in the user's assets"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:49.783Z",
+        "reason": "Claude: tag strip only shows on hover, adapted from the itsjay reference the user asked for"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:50.108Z",
+        "reason": "Claude: flagged runs are decorative aria-hidden marquees (dock tagline, hover tag strips)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:50.410Z",
+        "reason": "Claude: content is inset by .wrap width or centred mocks; checked in browser screenshots"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:50.763Z",
+        "reason": "Claude: flagged items are display headings/serif pull lines at 21-52px, not body copy"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:51.080Z",
+        "reason": "Claude: .06em only on short uppercase pixel-font labels"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-11-28T19:52:51.384Z",
+        "reason": "Claude: line 358 is a chart bar with no border-radius"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-28T19:52:58.047Z",
+        "reason": "Claude: hatched pill offsets echo the textured 3D-pattern style the user shared as inspiration"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "dock-variants.html"
+        ],
+        "createdAt": "2026-11-29T09:47:11.646Z",
+        "reason": "Claude triage: dock-variants.html is a throwaway side-by-side preview that copies the live site's existing dock (paper background, marquee, serif accent) so the user can compare sizes; it is deleted once a variant is picked"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "dock-variants.html"
+        ],
+        "createdAt": "2026-11-29T09:47:12.184Z",
+        "reason": "Claude triage: dock-variants.html is a throwaway side-by-side preview that copies the live site's existing dock (paper background, marquee, serif accent) so the user can compare sizes; it is deleted once a variant is picked"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "dock-variants.html"
+        ],
+        "createdAt": "2026-11-29T09:47:12.727Z",
+        "reason": "Claude triage: dock-variants.html is a throwaway side-by-side preview that copies the live site's existing dock (paper background, marquee, serif accent) so the user can compare sizes; it is deleted once a variant is picked"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dock-variants.html"
+        ],
+        "createdAt": "2026-11-29T09:47:13.268Z",
+        "reason": "Claude triage: dock-variants.html is a throwaway side-by-side preview that copies the live site's existing dock (paper background, marquee, serif accent) so the user can compare sizes; it is deleted once a variant is picked"
+      }
+    ]
+  }
+}
